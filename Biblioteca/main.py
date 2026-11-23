@@ -36,6 +36,7 @@ def validarLogin(usuarios, login, senha):
 def executarMenu(usuario, biblioteca):
     continuar = True
     while continuar:
+        print("\n === " + NOME_SISTEMA + " | " + NOME_EMPRESA + " ===")
         usuario.exibirMenu()
         opcao = input("Escolha uma opção:")
         try:
@@ -45,18 +46,23 @@ def executarMenu(usuario, biblioteca):
 
 def principal ():
     usuarios = carregarUsuarios()
-
-    print("\n === " + NOME_SISTEMA + " | " + NOME_EMPRESA + " ===")
-    login = input("Informe o login do usuário: ")
-    senha = input("Informe a senha do usuario: ")
-
-    usuario = validarLogin(usuarios, login, senha)
-    if usuario is None:
-        print("Acesso negado: Login ou senha inválidos!")
+    if len(usuarios) == 0:
+        print("Nenhum usuário carregado. Verifique o usuários.txt")
         return
 
+    print("\n === " + NOME_SISTEMA + " | " + NOME_EMPRESA + " ===")
+
+    usuario = None
+    while usuario is None:
+        login = input("Informe o login do usuário: ")
+        senha = input("Informe a senha do usuario: ")
+
+        usuario = validarLogin(usuarios, login, senha)
+        if usuario is None:
+            print("Acesso negado: Login ou senha inválidos. Tente novamente. \n")
+
     print("Bem Vindo(a)!, ", usuario)
-    executarMenu(usuario, Biblioteca())
+    executarMenu(usuario, Biblioteca(usuarios))
     print("Até logo!")
 
 if __name__ == "__main__":

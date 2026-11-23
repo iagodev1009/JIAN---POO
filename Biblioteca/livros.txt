@@ -1,0 +1,12 @@
+L001;O Senhor dos Anéis: A Sociedade do Anel;J. R. R. Tolkien
+L002;O Senhor dos Anéis: As Duas Torres;J. R. R. Tolkien
+L003;O Senhor dos Anéis: O Retorno do Rei;J. R. R. Tolkien
+L004;O Hobbit;J. R. R. Tolkien
+L005;Dom Casmurro;Machado de Assis
+L006;Vidas Secas;Graciliano Ramos
+L007;O Pequeno Príncipe;Antoine de Saint-Exupéry
+L008;1984;George Orwell
+L009;A Revolução dos Bichos;George Orwell
+L010;Harry Potter e a Pedra Filosofal;J. K. Rowling
+L011;Capitães da Areia;Jorge Amado
+L012;Memórias Póstumas de Brás Cubas;Machado de Assis

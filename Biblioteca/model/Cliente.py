@@ -5,7 +5,7 @@ class Cliente(Usuario):
         print("\n --- Menu do Cliente ---")
         print("1 - Visualizar Empréstimos")
         print("2 - Visualizar Livros")
-        print("3 - Renover Empréstimos")
+        print("3 - Renovar Empréstimos")
         print("4 - Sobre")
         print("5 - Sair")
 
