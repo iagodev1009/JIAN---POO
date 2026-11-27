@@ -10,8 +10,7 @@ console = Console(highlight=False)
 
 
 def carregarUsuarios():
-    # Lê o usuarios.txt e devolve uma lista de Cliente/Bibliotecario
-    # Formato de cada linha: codigo;nome;tipo;login;senha
+
     usuarios = []
     try:
         with open("usuarios.txt", "r", encoding="utf-8") as arquivo:
@@ -38,7 +37,6 @@ def carregarUsuarios():
 
 
 def validarLogin(usuarios, login, senha):
-    # Devolve o usuário se login e senha conferem; senão, None
     for usuario in usuarios:
         if usuario.getLogin() == login and usuario.getSenha() == senha:
             return usuario
@@ -65,7 +63,6 @@ def principal():
         print("Nenhum usuário carregado. Verifique o usuarios.txt")
         return
 
-    # banner de abertura
     console.print(Panel("[bold]" + NOME_SISTEMA + "[/bold] | " + NOME_EMPRESA,
                         border_style="cyan", expand=False))
 
@@ -82,7 +79,6 @@ def principal():
     console.print("Bem-vindo(a), [bold]" + str(usuario) + "[/bold]!", style="green")
     executarMenu(usuario, Biblioteca(usuarios))
 
-    # tela de saída
     console.print(Panel("Obrigado por usar o " + NOME_SISTEMA + "! Até logo!",
                         border_style="cyan", expand=False))
 
