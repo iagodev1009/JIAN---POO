@@ -1,13 +1,19 @@
+from rich.console import Console
+from rich.panel import Panel
+
 from model.Usuario import Usuario
+
+console = Console(highlight=False)
+
 
 class Bibliotecario(Usuario):
 
     def exibirMenu(self):
-        print("\n--- Menu do Bibliotecário ---")
-        print("1 - Visualizar Empréstimos")
-        print("2 - Visualizar Livros")
-        print("3 - Sobre")
-        print("4 - Sair")
+        opcoes = "1 - Visualizar Empréstimos\n"
+        opcoes += "2 - Visualizar Livros\n"
+        opcoes += "3 - Sobre\n"
+        opcoes += "4 - Sair"
+        console.print(Panel(opcoes, title="Menu do Bibliotecário", border_style="magenta", expand=False))
 
     def executarOpcao(self, opcao, biblioteca):
         if opcao == "1":

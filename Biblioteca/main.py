@@ -1,8 +1,17 @@
+from rich.console import Console
+from rich.panel import Panel
+
 from model.Cliente import Cliente
 from model.Bibliotecario import Bibliotecario
 from model.Biblioteca import Biblioteca, NOME_SISTEMA, NOME_EMPRESA
 
+# O rich desenha molduras, tabelas e cores no console
+console = Console(highlight=False)
+
+
 def carregarUsuarios():
+    # Lê o usuarios.txt e devolve uma lista de Cliente/Bibliotecario
+    # Formato de cada linha: codigo;nome;tipo;login;senha
     usuarios = []
     try:
         with open("usuarios.txt", "r", encoding="utf-8") as arquivo:
@@ -27,43 +36,56 @@ def carregarUsuarios():
         print("Leitura de arquivo de usuários finalizada.")
     return usuarios
 
+
 def validarLogin(usuarios, login, senha):
+    # Devolve o usuário se login e senha conferem; senão, None
     for usuario in usuarios:
         if usuario.getLogin() == login and usuario.getSenha() == senha:
             return usuario
     return None
 
+
 def executarMenu(usuario, biblioteca):
+    # Polimorfismo: o mesmo código serve para Cliente e Bibliotecario,
+    # cada um mostra o seu menu e trata as suas opções
     continuar = True
     while continuar:
-        print("\n === " + NOME_SISTEMA + " | " + NOME_EMPRESA + " ===")
+        console.rule("[bold cyan]" + NOME_SISTEMA + " | " + NOME_EMPRESA)
         usuario.exibirMenu()
-        opcao = input("Escolha uma opção:")
+        opcao = console.input("[bold]Escolha uma opção:[/bold] ")
         try:
             continuar = usuario.executarOpcao(opcao, biblioteca)
         except ValueError as erro:
-            print(erro)
+            console.print(str(erro), style="bold red")
 
-def principal ():
+
+def principal():
     usuarios = carregarUsuarios()
     if len(usuarios) == 0:
-        print("Nenhum usuário carregado. Verifique o usuários.txt")
+        print("Nenhum usuário carregado. Verifique o usuarios.txt")
         return
 
-    print("\n === " + NOME_SISTEMA + " | " + NOME_EMPRESA + " ===")
+    # banner de abertura
+    console.print(Panel("[bold]" + NOME_SISTEMA + "[/bold] | " + NOME_EMPRESA,
+                        border_style="cyan", expand=False))
 
     usuario = None
     while usuario is None:
-        login = input("Informe o login do usuário: ")
-        senha = input("Informe a senha do usuario: ")
+        login = console.input("[bold]Informe o login do usuário:[/bold] ")
+        senha = console.input("[bold]Informe a senha do usuário:[/bold] ")
 
         usuario = validarLogin(usuarios, login, senha)
         if usuario is None:
-            print("Acesso negado: Login ou senha inválidos. Tente novamente. \n")
+            console.print("Acesso negado: login ou senha inválidos. Tente novamente.\n",
+                          style="bold red")
 
-    print("Bem Vindo(a)!, ", usuario)
+    console.print("Bem-vindo(a), [bold]" + str(usuario) + "[/bold]!", style="green")
     executarMenu(usuario, Biblioteca(usuarios))
-    print("Até logo!")
+
+    # tela de saída
+    console.print(Panel("Obrigado por usar o " + NOME_SISTEMA + "! Até logo!",
+                        border_style="cyan", expand=False))
+
 
 if __name__ == "__main__":
     principal()
