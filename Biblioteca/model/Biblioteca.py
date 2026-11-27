@@ -26,14 +26,12 @@ class Biblioteca:
         self.__usuarios = usuarios
         self.__livros = []
         self.carregarLivros()
-        # carregar e salvar empréstimos foram feitos no Emprestimo.py
         self.__emprestimos = carregarEmprestimos(self.__usuarios, self.__livros)
 
     def addLivro(self, livro):
         self.__livros.append(livro)
 
     def carregarLivros(self):
-        # livros.txt: codigo;titulo;autor
         try:
             with open("livros.txt", "r", encoding="utf-8") as arquivo:
                 for linha in arquivo:
@@ -49,7 +47,6 @@ class Biblioteca:
             print("Erro: arquivo livros.txt não encontrado.")
 
     def visualizarEmprestimos(self, usuario):
-        # usuario None = bibliotecário (vê todos); Cliente = só os dele
         if usuario is None:
             titulo = "Todos os empréstimos"
         else:
@@ -66,7 +63,6 @@ class Biblioteca:
         achou = False
         for emprestimo in self.__emprestimos:
             if usuario is None or emprestimo.getCliente().getCodigo() == usuario.getCodigo():
-                # um livro por linha dentro da célula
                 livros = ""
                 for livro in emprestimo.getLivros():
                     livros += livro.getTitulo() + "\n"
@@ -75,7 +71,6 @@ class Biblioteca:
                 devolucao += "\n(renovações: " + str(emprestimo.getRenovacoes())
                 devolucao += "/" + str(MAX_RENOVACOES) + ")"
 
-                # atrasado: vermelho com a multa; em dia: verde
                 dias = emprestimo.getDiasAtraso()
                 if dias > 0:
                     multa = f"{emprestimo.getMulta():.2f}".replace(".", ",")
@@ -107,13 +102,12 @@ class Biblioteca:
 
     def renovarEmprestimo(self, usuario, codigo):
         emprestimo = buscarPorCodigo(self.__emprestimos, codigo)
-        # o cliente só renova empréstimo que é dele
         if emprestimo is None or emprestimo.getCliente().getCodigo() != usuario.getCodigo():
             console.print("Empréstimo não encontrado.", style="bold red")
             return
         try:
             emprestimo.renovar()
-            salvarEmprestimos(self.__emprestimos)  # grava para valer na próxima execução
+            salvarEmprestimos(self.__emprestimos)
             console.print("Renovado! Nova devolução: " + emprestimo.getPrazo().strftime(FORMATO_DATA),
                           style="bold green")
         except ValueError as erro:
