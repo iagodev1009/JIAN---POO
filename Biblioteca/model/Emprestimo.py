@@ -1,7 +1,5 @@
 from datetime import datetime, timedelta
 
-#REGRAS GERAIS DO TRABALHO
-
 PRAZO_DEVOLUCAO_DIAS = 14
 VALOR_MULTA_DIA = 1.5
 MAX_RENOVACOES = 2
